@@ -23,7 +23,6 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
-import com.google.android.gms.games.PlayGames
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
@@ -49,7 +48,7 @@ class MainActivity : AppCompatActivity() {
     // Game State
     private var playingLevel = 1
     private var highestUnlockedLevel = 1
-    private val totalLevels = 100
+    private val totalLevels = 1000
     private lateinit var prefs: SharedPreferences
 
     // Economy State
@@ -58,6 +57,7 @@ class MainActivity : AppCompatActivity() {
 
     // --- ADMOB STATE ---
     private var rewardedAd: RewardedAd? = null
+    // REMEMBER: Swap this back to your REAL Ad Unit ID before publishing!
     private val adUnitId = "ca-app-pub-1048582027476561/9159199511"
 
     // Timer State
@@ -83,11 +83,9 @@ class MainActivity : AppCompatActivity() {
         androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES)
 
         // --- INITIALIZE GOOGLE SERVICES ---
-        MobileAds.initialize(this) {}
-        loadRewardedAd()
-
-        // Initialize Play Games Services
-        PlayGames.getGamesSignInClient(this).signIn()
+        MobileAds.initialize(this) {
+            loadRewardedAd()
+        }
 
         // Bind Views
         screenMainMenu = findViewById(R.id.screenMainMenu)
@@ -168,6 +166,7 @@ class MainActivity : AppCompatActivity() {
         val adRequest = AdRequest.Builder().build()
         RewardedAd.load(this, adUnitId, adRequest, object : RewardedAdLoadCallback() {
             override fun onAdFailedToLoad(adError: LoadAdError) {
+                Log.e("AdMob_Error", "Google refused to load ad: ${adError.message}")
                 rewardedAd = null
             }
             override fun onAdLoaded(ad: RewardedAd) {
@@ -409,14 +408,6 @@ class MainActivity : AppCompatActivity() {
             .putInt("TOTAL_COINS", totalCoins)
             .apply()
 
-        // --- PUSH TO GLOBAL GOOGLE LEADERBOARD ---
-        try {
-            PlayGames.getLeaderboardsClient(this)
-                .submitScore("CgkI38_WhZIEEAIQAA", maxStreak.toLong())
-        } catch (e: Exception) {
-            Log.e("ZipPuzzle", "Play Games not logged in or configured yet.")
-        }
-
         refreshLevelGrid()
 
         screenGame.visibility = View.GONE
@@ -518,7 +509,6 @@ class MainActivity : AppCompatActivity() {
         }
         layout.addView(titleText)
 
-        // Make sure there are no accidental spaces in your hex codes!
         val items = listOf(
             Triple("Classic Pink", "#E91E63", 0),
             Triple("Neon Green", "#00E676", 150),
@@ -576,7 +566,6 @@ class MainActivity : AppCompatActivity() {
                             .putString("EQUIPPED_COLOR", hex)
                             .apply()
 
-                        // THE FIX: Properly scoping the UI update to the Activity!
                         this@MainActivity.findViewById<Button>(R.id.btnShop).text = "🪙 $totalCoins | SHOP"
 
                         puzzleBoard.setPathColor(hex)
@@ -658,12 +647,14 @@ class MainActivity : AppCompatActivity() {
     private fun showAboutDialog() {
         val bioText = """
             Zip Puzzle App
-            Version 1.0.0
+            Version 3.0.0
             
             Developed by:
             TECHNICK-TN
-           
-            Specializing in everything from sleek UI design and Android development to complex Machine Learning and IoT integrations, this game was built to challenge your brain with modern, satisfying puzzle mechanics.
+            
+            TECHNICK-TN is a passionate full-stack developer, tech creator, and MCA student at Charusat University, based in Morbi, Gujarat. 
+            
+            Specializing in everything from sleek UI design and Flutter development to complex Machine Learning and IoT integrations, this game was built to challenge your brain with modern, satisfying puzzle mechanics.
         """.trimIndent()
 
         com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
