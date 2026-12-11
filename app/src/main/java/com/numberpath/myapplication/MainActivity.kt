@@ -647,8 +647,7 @@ class MainActivity : AppCompatActivity() {
     private fun showAboutDialog() {
         val bioText = """
             Zip Puzzle App
-            Version 3.0.0
-            
+            Version 1.1            
             Developed by:
             TECHNICK-TN
             

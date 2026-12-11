@@ -5,28 +5,29 @@ plugins {
 
 android {
     namespace = "com.numberpath.myapplication"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.numberpath.myapplication"
-        minSdk = 34
-        targetSdk = 37
-        versionCode = 3
-        versionName = "3.0"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 11
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true      // Turns on R8 code shrinking and obfuscation
-            isShrinkResources = true    // Removes unused images and resources to reduce app size
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11

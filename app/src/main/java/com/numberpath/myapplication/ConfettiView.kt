@@ -5,8 +5,10 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.os.Build
 import android.util.AttributeSet
 import android.view.View
+import androidx.annotation.RequiresApi
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
@@ -16,6 +18,7 @@ class ConfettiView(context: Context, attrs: AttributeSet?) : View(context, attrs
     private val paint = Paint().apply { style = Paint.Style.FILL }
     private var animator: ValueAnimator? = null
 
+    @RequiresApi(Build.VERSION_CODES.HONEYCOMB)
     fun burst() {
         particles.clear()
         // Vibrant firecracker colors!
